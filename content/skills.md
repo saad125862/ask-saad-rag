@@ -2,17 +2,26 @@
 title: Skills and technologies
 ---
 
+## Backend, web and mobile
+NestJS, Express, Laravel, Django, Django REST Framework, Celery, Next.js, React, React Native, Expo, Flutter, Vite, TanStack Query, Prisma, REST, OpenAPI, JWT, Socket.IO and Zod.
+
+## E-commerce and integrations
+Shopify apps, the Shopify Admin GraphQL API, App Bridge, Polaris, OAuth 2.0, HMAC-verified webhooks, idempotent event processing, background jobs, Meta webhooks and REST APIs.
+
+## Business systems
+ERP, CRM, HRM, inventory management, order management, multi-tenant SaaS, role-based access control and audit logging.
+
 ## Languages
 TypeScript, JavaScript, Dart, Python, Java, C, C++ and PHP.
 
-## Backend, web and mobile
-NestJS, Express, Next.js, React, Flutter, React Native, Django and Django REST Framework, Laravel, Prisma ORM, REST APIs, Swagger and OpenAPI, JWT authentication, Socket.IO and Zod.
-
 ## Databases
-PostgreSQL, MySQL (including TiDB Cloud) and MongoDB.
+PostgreSQL, MySQL (including TiDB), MongoDB and Redis.
 
 ## DevOps and testing
-Docker and Docker Compose, Render, Vercel, Neon, GitHub Actions, Jest, smoke testing, QA testing and Git.
+Docker, Docker Compose, GitHub Actions, CI/CD pipelines, GHCR, Trivy, Render, Vercel, Neon, Gunicorn, Jest, PHPUnit, pytest, Vitest and Git and GitHub.
 
-## AI and machine learning
-Claude Code and agent-driven workflows with project instruction files (CLAUDE.md), LLM function calling with OpenAI-compatible APIs, Gemini, Scikit-learn, Pandas, NumPy and TensorFlow. He has completed an LLM engineering workshop (Outskill, 2026).
+## AI and LLM engineering
+Claude Code, LLM function calling, OpenAI, Gemini and DeepSeek APIs, RAG, CrewAI, n8n and AI agents. His RAG project is Ask Saad, the chat on his portfolio.
+
+## Machine learning and data science
+Scikit-learn, Pandas, NumPy and TensorFlow.

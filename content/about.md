@@ -3,13 +3,13 @@ title: About Saad
 ---
 
 ## Who he is
-MD. Saad Bin Sayed is a full-stack developer based in Dhaka, Bangladesh. He has over two years of professional experience at DeshIT-BD and has delivered 24 end-to-end projects, mostly ERP, CRM and HR platforms, built with NestJS, Express, Next.js and Flutter on PostgreSQL and MySQL databases.
+MD. Saad Bin Sayed is a full-stack developer based in Dhaka, Bangladesh. He has over two years of professional experience at DeshIT-BD, has delivered 25 projects, and builds multi-role ERP, CRM and HR platforms with NestJS, Next.js and Flutter, plus Laravel, Python and Django, and Shopify integrations. His databases are PostgreSQL and MySQL. The portfolio summary lists 4 conference papers and 3 platforms he builds for: web, mobile and API.
 
 ## Education
-He holds a B.Sc. in Computer Science and Engineering from North South University (Fall 2025). He completed his Higher Secondary Certificate in 2019 and his Secondary School Certificate in 2017.
+He holds a B.Sc. in Computer Science and Engineering from North South University (Fall 2025). He completed his Higher Secondary Certificate in 2019 at Birshreshtha Munshi Abdur Rouf Public College and his Secondary School Certificate in 2017 at Government Laboratory High School.
 
 ## Availability and contact
-His role at DeshIT-BD ended on 30 October 2026, so he is available to start immediately. He lives in Dhaka. Email: saad125862@gmail.com. GitHub: github.com/saad125862. LinkedIn: linkedin.com/in/md-saad-bin-sayed-758703384.
+His role at DeshIT-BD ended on 30 October 2026, so he is available to start immediately, and he is open to full-stack roles and interesting projects. The quickest way to reach him is email: saad125862@gmail.com. Phone: +880 1998 048911. GitHub: github.com/saad125862. LinkedIn: linkedin.com/in/md-saad-bin-sayed-758703384. Portfolio: saad-portfolio-six-woad.vercel.app, where his CV can be downloaded.
 
 ## Certificate
 He completed the Generative AI Engineering Mastermind workshop by Outskill in 2026, a 2-day hands-on workshop on building AI applications, multi-agent systems and LLM engineering.

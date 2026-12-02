@@ -64,7 +64,7 @@ Any OpenAI-compatible API works. Set `LLM_API_KEY`, `LLM_MODEL` (and `LLM_BASE_U
 
 `npm run eval` checks that the right source is retrieved for each question and that out-of-scope questions retrieve nothing.
 
-- **Real embeddings** (`gemini-embedding-001`, 1536 dimensions, `MIN_SCORE=0.5`): **13 of 14 pass.** Related questions scored 0.64 to 0.88 on their best chunk. The one miss is "What is Saad's favourite football team?": any question that names Saad lands close to the About notes (0.64), so a score threshold cannot refuse it. That case is handled one step later by the prompt rule "answer only from the sources", and in a live test the model replied that it only discusses Saad's background and pointed to his email.
+- **Real embeddings** (`gemini-embedding-001`, 1536 dimensions, `MIN_SCORE=0.5`): **19 of 20 pass** (20 questions in `evals/questions.json`). Related questions scored 0.64 to 0.88 on their best chunk. The one miss is "What is Saad's favourite football team?": any question that names Saad lands close to the About notes (0.64), so a score threshold cannot refuse it. That case is handled one step later by the prompt rule "answer only from the sources", and in a live test the model replied that it only discusses Saad's background and pointed to his email.
 - **Offline `fake` embedder** (word overlap only): 11 of 14 pass, with the misses caused by synonyms and plurals.
 
 End-to-end spot checks with `gemini-3.5-flash-lite`: factual questions were answered from the right source with `[n]` citations, "Does Saad know Go?" was answered from the limits note, and a prompt-injection attempt and an off-topic request were refused. This is a small hand-run check, not a benchmark.
