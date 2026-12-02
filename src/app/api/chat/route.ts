@@ -2,8 +2,8 @@ import { embed, getLlm } from '../../../lib/ai';
 import { allowedOrigins, getEnv } from '../../../lib/env';
 import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/prompt';
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
-import { retrievalQuery } from '../../../lib/query';
-import { retrieve } from '../../../lib/retrieve';
+import { needsLearningNote, retrievalQuery } from '../../../lib/query';
+import { firstChunkOf, retrieve } from '../../../lib/retrieve';
 import { bodySchema } from '../../../lib/schema';
 import { sseEncode } from '../../../lib/sse';
 
@@ -61,6 +61,7 @@ export async function POST(req: Request) {
   try {
     const [queryVector] = await embed([retrievalQuery(messages)]);
     chunks = await retrieve(queryVector, env.TOP_K, env.MIN_SCORE);
+    if (needsLearningNote(chunks.map((c) => c.source))) chunks = [...chunks, ...(await firstChunkOf('learning'))];
   } catch (err) {
     console.error('[chat] retrieval failed', err);
     return json(502, { error: 'The assistant is unavailable right now. Please try again later.' }, cors);

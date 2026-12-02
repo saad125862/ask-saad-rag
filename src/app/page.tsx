@@ -1,8 +1,13 @@
 import ChatWidget from '../components/ChatWidget';
 
+const PORTFOLIO_URL = process.env.NEXT_PUBLIC_PORTFOLIO_URL ?? 'https://saad-portfolio-six-woad.vercel.app';
+
 export default function Page() {
   return (
     <main className="shell">
+      <a className="back" href={PORTFOLIO_URL}>
+        <span aria-hidden="true">←</span> Back to portfolio
+      </a>
       <header>
         <h1>Ask Saad</h1>
         <p>
