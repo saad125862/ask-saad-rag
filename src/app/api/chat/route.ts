@@ -61,7 +61,8 @@ export async function POST(req: Request) {
   try {
     const [queryVector] = await embed([retrievalQuery(messages)]);
     chunks = await retrieve(queryVector, env.TOP_K, env.MIN_SCORE);
-    const topic = topicToLoad(chunks.map((c) => c.source));
+    const forceWorkflow = wantsWorkflow(retrievalQuery(messages));
+    const topic = forceWorkflow ? null : topicToLoad(chunks.map((c) => c.source));
     if (topic) {
       // Topic overview: give the model the whole note, plus up to two other matches.
       const others = chunks.filter((c) => c.source !== topic).slice(0, 2);
@@ -72,7 +73,7 @@ export async function POST(req: Request) {
         : [];
       chunks = [...merged, ...others];
     }
-    if (!topic && wantsWorkflow(retrievalQuery(messages))) {
+    if (forceWorkflow) {
       // How he uses Claude / his workflow: always give the model the complete workflow note as source [1].
       const parts = await allChunksOf('workflow');
       if (parts.length) {
