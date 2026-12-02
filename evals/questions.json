@@ -9,6 +9,8 @@
   { "q": "Which project has an offline-first Flutter app?", "expectSource": "dokan-erp" },
   { "q": "How does Saad use Claude Code in his workflow?", "expectSource": "workflow" },
   { "q": "How much faster is Saad with AI tools?", "expectSource": "workflow" },
+  { "q": "What is Saad's workflow from the database to deployment?", "expectSource": "workflow" },
+  { "q": "Does Saad test things manually before going live?", "expectSource": "workflow" },
   { "q": "Has Saad published any papers?", "expectSource": "research" },
   { "q": "Does Saad have experience with SMPP or SMS gateways?", "expectSource": "limits" },
   { "q": "Has Saad built an MCP server?", "expectSource": "limits" },

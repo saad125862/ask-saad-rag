@@ -86,7 +86,7 @@ export async function POST(req: Request) {
             model: env.LLM_MODEL,
             stream: true,
             temperature: 0.2,
-            max_tokens: 400,
+            max_tokens: 900,
             messages: [
               { role: 'system', content: buildSystemPrompt(chunks) },
               ...messages.slice(-7),
