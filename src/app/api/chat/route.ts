@@ -2,7 +2,7 @@ import { embed, getLlm } from '../../../lib/ai';
 import { allowedOrigins, getEnv } from '../../../lib/env';
 import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/prompt';
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
-import { needsLearningNote, retrievalQuery, topicToLoad } from '../../../lib/query';
+import { needsLearningNote, retrievalQuery, topicToLoad, wantsWorkflow } from '../../../lib/query';
 import { allChunksOf, firstChunkOf, retrieve } from '../../../lib/retrieve';
 import { bodySchema } from '../../../lib/schema';
 import { sseEncode } from '../../../lib/sse';
@@ -72,6 +72,14 @@ export async function POST(req: Request) {
         : [];
       chunks = [...merged, ...others];
     }
+    if (!topic && wantsWorkflow(retrievalQuery(messages))) {
+      // How he uses Claude / his workflow: always give the model the complete workflow note as source [1].
+      const parts = await allChunksOf('workflow');
+      if (parts.length) {
+        const merged = { ...parts[0], heading: 'Full workflow', content: parts.map((p) => p.content).join('\n\n') };
+        chunks = [merged, ...chunks.filter((c) => c.source !== 'workflow').slice(0, 2)];
+      }
+    }
     if (needsLearningNote(chunks.map((c) => c.source))) chunks = [...chunks, ...(await firstChunkOf('learning'))];
   } catch (err) {
     console.error('[chat] retrieval failed', err);
@@ -92,7 +100,7 @@ export async function POST(req: Request) {
             model: env.LLM_MODEL,
             stream: true,
             temperature: 0.2,
-            max_tokens: 900,
+            max_tokens: 1400,
             messages: [
               { role: 'system', content: buildSystemPrompt(chunks) },
               ...messages.slice(-7),

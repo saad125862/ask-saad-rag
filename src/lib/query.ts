@@ -13,6 +13,14 @@ export function topicToLoad(sources: string[]): string | null {
   return first && first.startsWith('topic-') ? first : null;
 }
 
+/**
+ * Questions about how Saad uses Claude, his AI tools or his workflow must always get the complete step-by-step
+ * answer, so the whole workflow note is loaded for them instead of relying on the search ranking.
+ */
+export function wantsWorkflow(question: string): boolean {
+  return /\b(claude|claude code|workflow|work flow|methodolog\w*|process|steps?|step[- ]by[- ]step|coding agents?|ai (tools?|assistants?|agents?|coding)|how (does|do|did) (saad|he) (work|build|develop|use|approach)|how (saad|he) (works?|builds?|develops?|uses?|approaches))\b/i.test(question);
+}
+
 export function needsLearningNote(sources: string[]): boolean {
   return sources.includes('limits') && !sources.includes('learning');
 }
