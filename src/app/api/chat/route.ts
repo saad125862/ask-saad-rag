@@ -2,8 +2,8 @@ import { embed, getLlm } from '../../../lib/ai';
 import { allowedOrigins, getEnv } from '../../../lib/env';
 import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/prompt';
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
-import { needsLearningNote, retrievalQuery } from '../../../lib/query';
-import { firstChunkOf, retrieve } from '../../../lib/retrieve';
+import { needsLearningNote, retrievalQuery, topicToLoad } from '../../../lib/query';
+import { allChunksOf, firstChunkOf, retrieve } from '../../../lib/retrieve';
 import { bodySchema } from '../../../lib/schema';
 import { sseEncode } from '../../../lib/sse';
 
@@ -61,6 +61,17 @@ export async function POST(req: Request) {
   try {
     const [queryVector] = await embed([retrievalQuery(messages)]);
     chunks = await retrieve(queryVector, env.TOP_K, env.MIN_SCORE);
+    const topic = topicToLoad(chunks.map((c) => c.source));
+    if (topic) {
+      // Topic overview: give the model the whole note, plus up to two other matches.
+      const others = chunks.filter((c) => c.source !== topic).slice(0, 2);
+      const parts = await allChunksOf(topic);
+      // One combined source, so the answer cites [1] and the page shows a single chip for the whole note.
+      const merged = parts.length
+        ? [{ ...parts[0], heading: 'Full overview', content: parts.map((p) => p.content).join('\n\n') }]
+        : [];
+      chunks = [...merged, ...others];
+    }
     if (needsLearningNote(chunks.map((c) => c.source))) chunks = [...chunks, ...(await firstChunkOf('learning'))];
   } catch (err) {
     console.error('[chat] retrieval failed', err);

@@ -4,6 +4,15 @@ type Turn = { role: 'user' | 'assistant'; content: string };
  * When the "limits" note (things Saad has not done) is retrieved, the "learning" note (how he picks up new tools
  * quickly, with evidence) must come with it, so an honest "not yet" is always followed by the confident context.
  */
+/**
+ * A topic overview question ("Full Stack", "AI") should see the whole overview note, not just the five closest
+ * chunks. Returns the topic note to load in full when the best match comes from one.
+ */
+export function topicToLoad(sources: string[]): string | null {
+  const first = sources[0];
+  return first && first.startsWith('topic-') ? first : null;
+}
+
 export function needsLearningNote(sources: string[]): boolean {
   return sources.includes('limits') && !sources.includes('learning');
 }

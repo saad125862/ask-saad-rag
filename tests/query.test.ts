@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { needsLearningNote, retrievalQuery } from '../src/lib/query';
+import { needsLearningNote, retrievalQuery, topicToLoad } from '../src/lib/query';
+
+describe('topicToLoad', () => {
+  it('loads the whole topic note when the best match is a topic note', () => {
+    expect(topicToLoad(['topic-ai', 'workflow', 'about'])).toBe('topic-ai');
+    expect(topicToLoad(['topic-fullstack'])).toBe('topic-fullstack');
+  });
+  it('does nothing for other questions', () => {
+    expect(topicToLoad(['about', 'topic-ai'])).toBeNull();
+    expect(topicToLoad([])).toBeNull();
+  });
+});
 
 describe('needsLearningNote', () => {
   it('asks for the learning note whenever limits is retrieved without it', () => {
