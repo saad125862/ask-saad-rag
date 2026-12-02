@@ -11,5 +11,8 @@ His production backend work at DeshIT-BD was in Node.js with NestJS and Express.
 ## AI
 He has built a tool-calling LLM agent (CommercePilot AI). Ask Saad, the chat on his portfolio, is his first RAG project. His portfolio does not include an MCP server yet.
 
+## How he handles these gaps
+He is clear that he has not done these yet, and he is also confident about picking them up quickly: he works with Claude Code every day and follows a fixed workflow, and he did it before with Django, Celery, Laravel and RAG, which are all now in finished, tested projects. He expects to be productive on new tools quickly and would be learning on the job.
+
 ## Salary
 His salary expectation is not published here. Ask him by email.

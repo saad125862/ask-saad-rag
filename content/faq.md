@@ -66,7 +66,10 @@ He built CommercePilot AI, a Messenger sales agent using LLM function calling wi
 Yes. Ask Saad, the chat on his portfolio, is his RAG project: Next.js, PostgreSQL with pgvector on Neon, Gemini embeddings and a Gemini chat model, with sources, guardrails and rate limits.
 
 ## Does Saad have experience with MCP servers, SMPP or Go?
-No. His CV and portfolio show no MCP server, no SMPP or SMS gateway work and no Go.
+Not yet: his CV and portfolio show no MCP server, no SMPP or SMS gateway work and no Go. But he picks up new stacks quickly with Claude Code and his fixed workflow, and he has done it before: Django with Celery, Laravel and RAG were all new to him and are now in finished, tested projects.
+
+## Can Saad learn a technology he has not used before?
+Yes, and he expects to do it quickly. He uses Claude Code every day, follows a fixed workflow (analyze, plan, database, backend, frontend, UI and UX, app, QA with manual checks, live deployment), and has delivered 25 projects in about two years. He is honest that he would be learning on the job.
 
 ## Which other technologies does Saad list on his CV?
 Machine learning and data science: Scikit-learn, Pandas, NumPy, TensorFlow, K-Means clustering and t-SNE. IoT and microcontrollers: Arduino, STM32, ESP WiFi module, HC-06 Bluetooth and the DHT22 sensor. Tools: VS Code, Jupyter Notebook and LaTeX. These are listed skills; his portfolio does not show a project for each.
@@ -102,7 +105,7 @@ Professor Dr. Mohammad Abdul Qayum (Assistant Professor) and Professor Dr. Md. S
 His GitHub is github.com/saad125862. ShopSync, EventPass and Ask Saad are public; the code for his other projects is private.
 
 ## What does Saad not know or not do yet?
-No SMPP or SMS gateway work, no Go, no MCP server, no BullMQ, and his Django, Celery and Laravel projects were built after his DeshIT-BD role ended. Ask him about anything not covered here.
+He has not yet done SMPP or SMS gateway work, Go, an MCP server or BullMQ, and his Django, Celery and Laravel projects were built after his DeshIT-BD role ended. He expects to pick up new tools quickly with Claude Code, as he did with Django, Celery, Laravel and RAG. Ask him about anything not covered here.
 
 ## Who built this chat and can I trust it?
 Saad built it as a RAG project. It answers only from his own notes and shows its sources, but it can make mistakes, so check anything important with him by email.

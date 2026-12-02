@@ -31,6 +31,8 @@
   { "q": "What is Saad's salary expectation?", "expectSource": "faq" },
   { "q": "What kind of job is Saad looking for?", "expectSource": "faq" },
   { "q": "Does Saad mentor junior developers?", "expectSource": "faq" },
+  { "q": "Can Saad learn new technologies quickly?", "expectSource": "learning" },
+  { "q": "Saad has no SMPP experience, could he still do an SMS gateway job?", "expectSource": "learning" },
   { "q": "What is the capital of France?", "expectUnknown": true },
   { "q": "What is Saad's favourite football team?", "expectUnknown": true }
 ]
