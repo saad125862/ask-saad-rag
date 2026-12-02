@@ -3,6 +3,7 @@ import { embed, getLlm } from '../../../lib/ai';
 import { allowedOrigins, getEnv } from '../../../lib/env';
 import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/prompt';
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
+import { retrievalQuery } from '../../../lib/query';
 import { retrieve } from '../../../lib/retrieve';
 import { sseEncode } from '../../../lib/sse';
 
@@ -65,7 +66,7 @@ export async function POST(req: Request) {
 
   let chunks;
   try {
-    const [queryVector] = await embed([last.content]);
+    const [queryVector] = await embed([retrievalQuery(messages)]);
     chunks = await retrieve(queryVector, env.TOP_K, env.MIN_SCORE);
   } catch (err) {
     console.error('[chat] retrieval failed', err);

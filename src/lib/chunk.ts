@@ -46,7 +46,7 @@ export function splitText(text: string, max: number): string[] {
  * so it still makes sense on its own when retrieved.
  */
 export function chunkMarkdown(source: string, raw: string, opts: { maxChars?: number; salt?: string } = {}): Chunk[] {
-  const max = opts.maxChars ?? 1200;
+  const max = opts.maxChars ?? 2400; // large enough to keep a full numbered workflow together in one chunk
   const { title, body } = parseDoc(raw.replace(/\r\n/g, '\n'), source);
 
   const sections: { heading: string; text: string }[] = [];
