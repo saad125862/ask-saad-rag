@@ -49,6 +49,7 @@ export async function embed(texts: string[]): Promise<number[][]> {
     const res = await getEmbedClient().embeddings.create({
       model: env.EMBED_MODEL,
       input: texts.slice(i, i + 64),
+      ...(env.EMBED_SEND_DIMENSIONS === 'true' ? { dimensions: env.EMBED_DIM } : {}),
     });
     for (const d of res.data) {
       if (d.embedding.length !== env.EMBED_DIM) {

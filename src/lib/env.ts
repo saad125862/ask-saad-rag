@@ -10,6 +10,8 @@ const schema = z.object({
   // Use "fake" for offline development: a deterministic hashed bag-of-words embedder (not for production).
   EMBED_MODEL: z.string().default('text-embedding-3-small'),
   EMBED_DIM: z.coerce.number().int().min(1).max(2000).default(1536),
+  // Set to "true" for models whose default size is above 2000 (for example Gemini embeddings) so we request EMBED_DIM.
+  EMBED_SEND_DIMENSIONS: z.enum(['true', 'false']).default('false'),
   TOP_K: z.coerce.number().int().min(1).max(10).default(5),
   MIN_SCORE: z.coerce.number().min(0).max(1).default(0.25),
   DAILY_CALL_LIMIT: z.coerce.number().int().min(1).default(300),
