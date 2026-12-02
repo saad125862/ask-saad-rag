@@ -12,4 +12,4 @@ A language model cannot be trusted with prices or stock, Meta retries webhooks, 
 Webhooks are verified with HMAC and stored before they are acknowledged. A database job queue with atomic claims retries work and replays failed events. Placing an order is one transaction that locks the conversation, products and sizes, re-prices from the database and updates stock. It was tested on MySQL 8.4 and TiDB with six customers racing for the last two items.
 
 ## Cost and control
-A daily AI call cap per workspace, a subscription gate, AI token and cost reports per customer, Page tokens encrypted at rest with AES-256-GCM, and handling of Meta's 24-hour messaging window. A super-admin portal manages free trials, plans, invoices, AI usage limits and audit logs. It has unit tests and end-to-end test scripts.
+A daily AI call cap per workspace, a subscription gate, AI token and cost reports per customer, Page tokens encrypted at rest with AES-256-GCM, and handling of Meta's 24-hour messaging window. A super-admin portal manages free trials, plans, invoices, AI usage limits and audit logs. It has 11 test suites, and the repository also contains end-to-end test scripts.

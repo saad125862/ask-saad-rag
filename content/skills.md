@@ -24,4 +24,7 @@ Docker, Docker Compose, GitHub Actions, CI/CD pipelines, GHCR, Trivy, Render, Ve
 Claude Code, LLM function calling, OpenAI, Gemini and DeepSeek APIs, RAG, CrewAI, n8n and AI agents. His RAG project is Ask Saad, the chat on his portfolio.
 
 ## Machine learning and data science
-Scikit-learn, Pandas, NumPy and TensorFlow.
+Scikit-learn, Pandas, NumPy and TensorFlow, plus K-Means clustering and t-SNE.
+
+## Also listed on his CV
+Languages: Assembly and HTML. Databases: Oracle SQL and Microsoft SQL. Tools and hosting: Backblaze B2 (S3 storage), cPanel (Passenger), VS Code, Jupyter Notebook and LaTeX. AI: prompt engineering, vector databases and LLM fine-tuning. IoT and microcontrollers: Arduino, STM32, ESP WiFi module, HC-06 Bluetooth and the DHT22 sensor. These are skills listed on his CV; his portfolio does not show a project for each.
