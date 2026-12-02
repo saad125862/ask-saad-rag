@@ -4,6 +4,7 @@ import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/p
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
 import { needsLearningNote, retrievalQuery, topicToLoad, wantsWorkflow } from '../../../lib/query';
 import { allChunksOf, firstChunkOf, retrieve } from '../../../lib/retrieve';
+import { composeWorkflowAnswer, wantsWorkflowAnswer } from '../../../lib/workflow';
 import { bodySchema } from '../../../lib/schema';
 import { sseEncode } from '../../../lib/sse';
 
@@ -87,13 +88,25 @@ export async function POST(req: Request) {
     return json(502, { error: 'The assistant is unavailable right now. Please try again later.' }, cors);
   }
 
+  // Claude / AI tools / workflow questions: answer straight from the workflow note, so every step is always there.
+  let fixedAnswer: string | null = null;
+  if (wantsWorkflowAnswer(last.content)) {
+    const parts = await allChunksOf('workflow');
+    if (parts.length) {
+      fixedAnswer = composeWorkflowAnswer(parts);
+      chunks = [{ ...parts[0], heading: 'Full workflow', content: '', score: 1 }];
+    }
+  }
+
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
       const send = (event: string, data: unknown) => controller.enqueue(enc.encode(sseEncode(event, data)));
       try {
         send('sources', toSourceList(chunks));
-        if (chunks.length === 0) {
+        if (fixedAnswer) {
+          for (let i = 0; i < fixedAnswer.length; i += 160) send('token', fixedAnswer.slice(i, i + 160));
+        } else if (chunks.length === 0) {
           // Nothing relevant was found: answer with a fixed message instead of letting the model guess.
           send('token', FALLBACK_ANSWER);
         } else {
