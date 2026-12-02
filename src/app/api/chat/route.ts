@@ -1,22 +1,15 @@
-import { z } from 'zod';
 import { embed, getLlm } from '../../../lib/ai';
 import { allowedOrigins, getEnv } from '../../../lib/env';
 import { buildSystemPrompt, FALLBACK_ANSWER, toSourceList } from '../../../lib/prompt';
 import { allowRequest, clientIp } from '../../../lib/ratelimit';
 import { retrievalQuery } from '../../../lib/query';
 import { retrieve } from '../../../lib/retrieve';
+import { bodySchema } from '../../../lib/schema';
 import { sseEncode } from '../../../lib/sse';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 30;
-
-const bodySchema = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().min(1).max(500) }))
-    .min(1)
-    .max(12),
-});
 
 function corsHeaders(origin: string | null): Record<string, string> {
   const h: Record<string, string> = { Vary: 'Origin' };
