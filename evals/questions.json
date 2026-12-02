@@ -1,0 +1,16 @@
+[
+  { "q": "Is Saad available to start immediately?", "expectSource": "about" },
+  { "q": "Where did Saad study?", "expectSource": "about" },
+  { "q": "What roles did Saad have at DeshIT-BD?", "expectSource": "experience" },
+  { "q": "Tell me about the CommercePilot AI project", "expectSource": "commercepilot" },
+  { "q": "What is ShopSync and which technologies does it use?", "expectSource": "shopsync" },
+  { "q": "Which project has 170 data models and 18 roles?", "expectSource": "stitchflow" },
+  { "q": "Which project has an offline-first Flutter app?", "expectSource": "dokan-erp" },
+  { "q": "How does Saad use Claude Code in his workflow?", "expectSource": "workflow" },
+  { "q": "How much faster is Saad with AI tools?", "expectSource": "workflow" },
+  { "q": "Has Saad published any papers?", "expectSource": "research" },
+  { "q": "Does Saad have experience with SMPP or SMS gateways?", "expectSource": "limits" },
+  { "q": "Has Saad built an MCP server?", "expectSource": "limits" },
+  { "q": "What is the capital of France?", "expectUnknown": true },
+  { "q": "What is Saad's favourite football team?", "expectUnknown": true }
+]

@@ -1,0 +1,22 @@
+# Local Postgres with pgvector for development and tests: `docker compose up -d`
+# Connection string: postgresql://postgres:postgres@localhost:5433/asksaad
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: ask-saad-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: asksaad
+    ports:
+      - "5433:5432"
+    volumes:
+      - asksaad-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d asksaad"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  asksaad-data:
